@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Étudiants</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Liste des Étudiants</h1>
+    <table id="tableau">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>CIN</th>
+                <th>Nom</th>
+                <th>Date de Naissance</th>
+            </tr>
+        </thead>
+        <tbody id="corps"></tbody>
+    </table>
+    <script>
+        fetch('/api/etudiants')
+            .then(res => res.json())
+            .then(data => {
+                const corps = document.getElementById('corps');
+                data.forEach(e => {
+                    const ligne = document.createElement('tr');
+                    ligne.innerHTML = `<td>${e.id}</td><td>${e.cin}</td><td>${e.nom}</td><td>${e.dateNaissance}</td>`;
+                    corps.appendChild(ligne);
+                });
+            })
+            .catch(err => console.error('Erreur:', err));
+    </script>
+</body>
+</html>
